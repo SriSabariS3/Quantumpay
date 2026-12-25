@@ -7,9 +7,6 @@
       test_qkd.py       Key match and interception tests
       requirements.txt
 
-Flow: transfer request -> BB84 keys -> match and error check -> (fail: "Insecure", blocked)
--> Razorpay test order -> checkout -> signature check -> "Success"
-
 ## Setup (Windows PowerShell, Python 3.10+)
     python -m venv venv
     venv\Scripts\activate
@@ -19,13 +16,9 @@ Flow: transfer request -> BB84 keys -> match and error check -> (fail: "Insecure
     $env:RAZORPAY_KEY_SECRET="yoursecret"
     uvicorn app:app --reload
 Mac/Linux: use `source venv/bin/activate` and `export NAME=value`.
-Get test keys from the Razorpay dashboard in Test Mode. Open http://127.0.0.1:8000.
 
-## Stored data
-Mobile number, recipient, amount, purpose, status, error rate and Razorpay IDs.
-No card numbers, CVV or PINs.
-
-## Limits
-- QKD is simulated in one process and does not protect the internet connection.
-- The recipient is only recorded; Razorpay test mode does not pay them.
-- OTPs print in the terminal; logins reset when the server restarts.
+Screenshorts:
+<img width="917" height="902" alt="4_Pay_With_UPI_Or_Scan" src="https://github.com/user-attachments/assets/5938d343-054d-4e44-b3ff-b009f43621d7" />
+<img width="915" height="916" alt="3_Payment_Successful" src="https://github.com/user-attachments/assets/bd9eea0a-1b8a-44fb-9df0-33e1067f3a23" />
+<img width="912" height="903" alt="2_Transaction_Blocked_Simulated_Interception" src="https://github.com/user-attachments/assets/e79496ab-0cb0-40af-bfea-6ab949e577f3" />
+<img width="933" height="903" alt="1_Login_Page" src="https://github.com/user-attachments/assets/7a158b3e-d298-41dc-961c-5fc6e5e9a6ea" />
